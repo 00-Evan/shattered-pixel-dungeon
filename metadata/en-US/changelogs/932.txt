@@ -1,0 +1,6 @@
+v4.0.3 is a patch!
+This patch contains balance changes.
+This patch contains bugfixes.
+This patch contains translation updates.
+
+v4.0.0 is arguably Shattered's biggest update yet! There's a massive new quest, a bunch of new in-game art, 6 new enchantments, and plenty smaller changes and adjustments.

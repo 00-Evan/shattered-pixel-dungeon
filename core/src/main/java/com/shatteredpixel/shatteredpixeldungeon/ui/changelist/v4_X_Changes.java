@@ -136,6 +136,7 @@ public class v4_X_Changes {
 				"**-** Spinner webs are no longer impassable for large characters (they are still rooted)\n" +
 				"**-** Artifacts are no longer usable in the dwarf vault, to prevent exploits\n" +
 				"**-** Enemies can no longer randomly wander into shops\n" +
+				"**-** Golems and phantom piranha now drop thrown weapons stuck to them when teleporting\n" +
 				"**-** Summoning traps and multiplicity curse are no longer capable of spawning champion enemies\n" +
 				"**-** Unstable brew no longer has a chance to trigger purity effect when thrown\n" +
 				"**-** Recycle spell item now re-shows its item selector after each use\n" +
