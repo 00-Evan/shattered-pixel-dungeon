@@ -753,7 +753,8 @@ public enum Talent {
 			Dungeon.observe();
 		}
 		if (hero.hasTalent(LIQUID_AGILITY)){
-			Buff.prolong(hero, LiquidAgilEVATracker.class, hero.cooldown() + Math.max(0, factor-1));
+			//We assume using a potion takes 1 turn, time isn't always spent yet (e.g. throwing)
+			Buff.prolong(hero, LiquidAgilEVATracker.class, 1f + Math.max(0, factor-1));
 			if (factor >= 0.5f){
 				Buff.prolong(hero, LiquidAgilACCTracker.class, 5f).uses = Math.round(factor);
 			}
