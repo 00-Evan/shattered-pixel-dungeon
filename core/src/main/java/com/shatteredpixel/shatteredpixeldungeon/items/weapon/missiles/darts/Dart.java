@@ -255,7 +255,8 @@ public class Dart extends MissileWeapon {
 
 	@Override
 	public int defaultQuantity() {
-		return 2;
+		//These do not spawn in sets of 3 like other thrown weapons
+		return 1;
 	}
 
 	@Override
