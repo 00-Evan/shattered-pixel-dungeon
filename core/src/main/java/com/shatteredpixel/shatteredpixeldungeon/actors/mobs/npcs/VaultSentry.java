@@ -206,7 +206,7 @@ public class VaultSentry extends NPC {
 						if (fieldOfView[cell]) {
 							//mainly to prevent the hero from auto-picking up items when targeted
 							Dungeon.hero.interrupt();
-							GameScene.targetedCell(cell, 0xFF0000, TICK);
+							GameScene.targetedCell(cell, TICK);
 						}
 					}
 				}
