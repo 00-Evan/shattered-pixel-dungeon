@@ -141,13 +141,18 @@ public class ArabicUtils {
 							if (finalOnly.contains(c)) {
 
 								//Alef specifically forms ligatures with Lam, so we need to handle that
-								if (AlefLamLigatures.containsKey(c) && k != i && input.charAt(k-1) == LAM){
+								if (AlefLamLigatures.containsKey(c) && k != i && getLeftSymbol(input, k) == LAM){
 									c = AlefLamLigatures.get(c);
 
 									//Lam wasn't added, so we need to check the symbol before it
-									if (k != i+1
-											&& ARMap.containsKey(getLeftSymbol(input, k-1))
-											&& !finalOnly.contains(getLeftSymbol(input, k-1))){
+									int lamIDX = k-1;
+									while (input.charAt(lamIDX) != LAM){
+										lamIDX--;
+									}
+
+									if (lamIDX != i
+											&& ARMap.containsKey(getLeftSymbol(input, lamIDX))
+											&& !finalOnly.contains(getLeftSymbol(input, lamIDX))){
 										c += 1;
 									}
 
@@ -166,7 +171,7 @@ public class ArabicUtils {
 							} else {
 
 								//we're going to form a ligature, so skip inserting this char
-								if (c == LAM && k != j-1 && AlefLamLigatures.containsKey(input.charAt(k+1))){
+								if (c == LAM && k != j-1 && AlefLamLigatures.containsKey(getRightSymbol(input, k))){
 									continue;
 								}
 
