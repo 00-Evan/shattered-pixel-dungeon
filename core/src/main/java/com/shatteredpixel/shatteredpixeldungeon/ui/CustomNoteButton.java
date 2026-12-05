@@ -35,6 +35,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndJournalItem;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
@@ -294,6 +295,10 @@ public class CustomNoteButton extends IconButton {
 									WndUseItem newParent = new WndUseItem(((WndUseItem) parentWindow).owner, ((WndUseItem) parentWindow).item);
 									GameScene.show(newParent);
 									GameScene.show(new CustomNoteWindow(rec, newParent));
+								} else if (parentWindow instanceof WndInfoItem) {
+									WndInfoItem newParent = new WndInfoItem(((WndInfoItem) parentWindow).item);
+									GameScene.show(newParent);
+									GameScene.show(new CustomNoteWindow(rec, newParent));
 								} else {
 									GameScene.show(new CustomNoteWindow(rec, parentWindow));
 								}
@@ -347,6 +352,8 @@ public class CustomNoteButton extends IconButton {
 									ShatteredPixelDungeon.scene().addToFront(new WndJournal());
 								} else if (parentWindow instanceof WndUseItem){
 									GameScene.show(new WndUseItem(((WndUseItem) parentWindow).owner, ((WndUseItem) parentWindow).item));
+								} else if (parentWindow instanceof WndInfoItem){
+									GameScene.show(new WndInfoItem(((WndInfoItem) parentWindow).item));
 								}
 							}
 						}

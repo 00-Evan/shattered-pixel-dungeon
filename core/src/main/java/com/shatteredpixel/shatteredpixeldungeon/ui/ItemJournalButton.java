@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem;
@@ -41,6 +42,8 @@ public class ItemJournalButton extends IconButton {
 		super(Icons.JOURNAL.get());
 		this.item = item;
 		this.parentWnd = parentWnd;
+		width = 16;
+		height = 16;
 	}
 
 	@Override
@@ -101,6 +104,8 @@ public class ItemJournalButton extends IconButton {
 					hide();
 					if (parentWindow instanceof WndUseItem){
 						GameScene.show(new WndUseItem(((WndUseItem) parentWindow).owner, ((WndUseItem) parentWindow).item));
+					} else if (parentWindow instanceof WndInfoItem){
+						GameScene.show(new WndInfoItem(((WndInfoItem) parentWindow).item));
 					}
 				}
 			}
