@@ -120,7 +120,7 @@ public class QuickRecipe extends Component {
 
 				@Override
 				protected void onPointerUp() {
-					sprite.resetColor();
+					sprite.brightness(1f);
 				}
 
 				@Override
@@ -178,7 +178,7 @@ public class QuickRecipe extends Component {
 
 			@Override
 			protected void onPointerUp() {
-				sprite.resetColor();
+				sprite.brightness(1f);
 			}
 
 			@Override
