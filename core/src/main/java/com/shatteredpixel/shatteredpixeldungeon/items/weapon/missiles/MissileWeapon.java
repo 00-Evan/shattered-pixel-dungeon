@@ -476,6 +476,9 @@ abstract public class MissileWeapon extends Weapon {
 		//at 100 uses, items just last forever.
 		if (usages >= 100f) return 0;
 
+		//cannot have less than 1 usage.
+		if (usages < 1f) return 100;
+
 		if (useRoundingInDurabilityCalc){
 			usages = Math.round(usages);
 			//add a tiny amount to account for rounding error for calculations like 1/3
@@ -704,6 +707,8 @@ abstract public class MissileWeapon extends Weapon {
 
 		if (levelKnown) {
 			if (durabilityPerUse() > 0) {
+				float perUse = durabilityPerUse();
+				float test = durability / durabilityPerUse();
 				info += "\n\n" + Messages.get(this, "uses_left",
 						(int) Math.ceil(durability / durabilityPerUse()),
 						(int) Math.ceil(MAX_DURABILITY / durabilityPerUse()));
