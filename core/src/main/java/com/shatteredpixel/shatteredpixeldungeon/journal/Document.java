@@ -131,8 +131,10 @@ public enum Document {
 
 	public boolean readPage( String page ) {
 		if (pagesStates.containsKey(page)){
-			pagesStates.put(page, READ);
-			Journal.saveNeeded = true;
+			if (pagesStates.get(page) != READ) {
+				pagesStates.put(page, READ);
+				Journal.saveNeeded = true;
+			}
 			Badges.validateCatalogBadges();
 			return true;
 		}
