@@ -384,7 +384,7 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 						AttackIndicator.target(enemy);
 						hero.attack(enemy, 1.5f, 0, Char.INFINITE_ACCURACY);
 
-						if (enemy.isAlive()){
+						if (enemy.isActive()){
 							hero.sprite.attack(enemy.pos, new Callback() {
 								@Override
 								public void call() {
