@@ -43,6 +43,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
@@ -84,6 +85,16 @@ public class ShadowClone extends ArmorAbility {
 	}
 
 	@Override
+	public void use(ClassArmor armor, Hero hero) {
+		Char ally = getShadowAlly();
+		//pan to ally if it isn't on screen
+		if (ally != null && !ally.sprite.isVisible()){
+			Camera.main.panFollow(ally.sprite, 5f);
+		}
+		super.use(armor, hero);
+	}
+
+	@Override
 	protected void activate(ClassArmor armor, Hero hero, Integer target) {
 		ShadowAlly ally = getShadowAlly();
 
@@ -92,6 +103,10 @@ public class ShadowClone extends ArmorAbility {
 				return;
 			} else {
 				ally.directTocell(target);
+			}
+			//pan back to the hero if we panned to the ally
+			if (Camera.main.followTarget() == ally.sprite) {
+				Camera.main.panFollow(Dungeon.hero.sprite, 5f);
 			}
 		} else {
 			ArrayList<Integer> spawnPoints = new ArrayList<>();
