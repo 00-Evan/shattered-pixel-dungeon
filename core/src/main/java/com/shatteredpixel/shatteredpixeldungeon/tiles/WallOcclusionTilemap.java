@@ -59,7 +59,7 @@ public class WallOcclusionTilemap extends DungeonTilemap {
 		int curr = EMPTY;
 		if (DungeonTileSheet.doorTile(tile)){
 
-			int region = (Dungeon.depth-1) % 5 + 1;
+			int region = (Dungeon.depth-1) % 5;
 			if (wall(pos-1) && wall(pos+1)){
 				curr = DOOR_HORIZ + 8*region;
 			} else {
