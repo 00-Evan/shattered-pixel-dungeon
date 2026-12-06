@@ -168,9 +168,13 @@ public class ShadowClone extends ArmorAbility {
 			defenseSkill = heroLevel + 4; //equal to base hero defense skill
 		}
 
+		//we cache this when acting so that determining enemy is consistent on a per-turn basis
+		int shadowBladeRollForProjecting = 3;
+
 		@Override
 		protected boolean act() {
 			int oldPos = pos;
+			shadowBladeRollForProjecting = Random.Int(4);
 			boolean result = super.act();
 			//partially simulates how the hero switches to idle animation
 			if ((pos == target || oldPos == pos) && sprite.looping()){
@@ -279,6 +283,17 @@ public class ShadowClone extends ArmorAbility {
 			} else {
 				return false;
 			}
+		}
+
+		@Override
+		protected boolean canAttack(Char enemy) {
+			if (super.canAttack(enemy)){
+				return true;
+			} else if (shadowBladeRollForProjecting < Dungeon.hero.pointsInTalent(Talent.SHADOW_BLADE)
+					&& Dungeon.hero.belongings.weapon() != null){
+				return Dungeon.hero.belongings.weapon.canReach(this, enemy.pos);
+			}
+			return false;
 		}
 
 		@Override
