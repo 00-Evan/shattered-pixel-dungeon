@@ -12,6 +12,7 @@ android {
                           'it', 'tr', 'vi', 'uk', 'id', 'ar', 'cs', 'nl', 'sv', 'hu', 'el', 'be', 'eo' ]
     }
 
+    buildFeatures.buildConfig = true
     defaultConfig {
         manifestPlaceholders = [appName:appName]
         applicationId appPackageName
@@ -21,6 +22,8 @@ android {
 
         minSdkVersion appAndroidMinSDK
         targetSdkVersion appAndroidTargetSDK
+
+        buildConfigField "String", "EMAIL", '"' + appDevEmail + '"'
     }
 
     buildTypes {

@@ -39,9 +39,7 @@
 				<category android:name="android.intent.category.LAUNCHER" />
 			</intent-filter>
 		</activity>
-		<activity
-			android:name=".AndroidMissingNativesHandler">
-		</activity>
+		<activity android:name=".AndroidCrashHandler" />
 	</application>
 
 </manifest>

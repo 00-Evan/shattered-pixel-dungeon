@@ -30,7 +30,6 @@ import android.os.Bundle;
 import android.view.ViewConfiguration;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
-
 import com.badlogic.gdx.Files;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -67,8 +66,9 @@ public class AndroidLauncher extends AndroidApplication {
 			FreeType.initFreeType();
 		} catch (Exception e){
 			GdxNativesLoader.disableNativesLoading = true;
-			AndroidMissingNativesHandler.error = e;
-			Intent intent = new Intent(this, AndroidMissingNativesHandler.class);
+			Intent intent = new Intent(this, AndroidCrashHandler.class);
+			intent.putExtra(AndroidCrashHandler.EXCEPTION, e);
+			intent.putExtra(AndroidCrashHandler.TYPE, AndroidCrashHandler.TYPE_NATIVES);
 			startActivity(intent);
 			finish();
 			//let initialization continue for a moment so that we can set up things libGDX expects to be set up
@@ -90,10 +90,6 @@ public class AndroidLauncher extends AndroidApplication {
 				Game.versionCode = 0;
 			}
 
-			Gdx.app = this;
-
-			//we want to try and ID if we were installed by a 3rd party appstore.
-			// If so we vary update and news checking a bit.
 			String installer;
 			try {
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
@@ -104,6 +100,24 @@ public class AndroidLauncher extends AndroidApplication {
 				if (installer == null) installer = "???";
 			} catch (Exception e) {
 				installer = "???";
+			}
+
+			Gdx.app = this;
+
+			//if we were installed by Google Play, then crash normally for automated reports
+			if (!installer.equals("com.android.vending")){
+				Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+					@Override
+					public void uncaughtException(Thread t, Throwable e) {
+						Intent intent = new Intent(AndroidLauncher.this, AndroidCrashHandler.class);
+						intent.putExtra(AndroidCrashHandler.EXCEPTION, e);
+						intent.putExtra(AndroidCrashHandler.TYPE, AndroidCrashHandler.TYPE_CRASH);
+						startActivity(intent);
+						finish();
+						android.os.Process.killProcess(android.os.Process.myPid());
+						System.exit(10);
+					}
+				});
 			}
 
 			//if we were installed by a known 3rd party appstore that auto-updates, disable update checking
