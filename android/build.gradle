@@ -9,7 +9,7 @@ android {
 
     androidResources {
         localeFilters += ['en', 'zh-rCN', 'ko', 'ru', 'es', 'pt', 'fr', 'de', 'zh-rTW', 'ja', 'pl',
-                          'it', 'tr', 'vi', 'uk', 'id', 'cs', 'nl', 'sv', 'hu', 'fi', 'el', 'be', 'eo' ]
+                          'it', 'tr', 'vi', 'uk', 'id', 'ar', 'cs', 'nl', 'sv', 'hu', 'el', 'be', 'eo' ]
     }
 
     defaultConfig {
