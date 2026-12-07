@@ -185,9 +185,9 @@ public class AndroidCrashHandler extends Activity {
 				Intent intent = new Intent(Intent.ACTION_SENDTO);
 				intent.setData(Uri.parse("mailto:"));
 				intent.putExtra(Intent.EXTRA_EMAIL, devMailAddress);
-				String txt = "Error report for " + appName;
-				intent.putExtra(Intent.EXTRA_TITLE, txt);
-				intent.putExtra(Intent.EXTRA_SUBJECT, txt);
+				String subject = "Error report for " + appName;
+				intent.putExtra(Intent.EXTRA_TITLE, subject);
+				intent.putExtra(Intent.EXTRA_SUBJECT, subject);
 				intent.putExtra(Intent.EXTRA_TEXT, "<Add a message describing the error here>\n\nError Info:\n" + emailInfo);
 				startActivity(Intent.createChooser(intent, "Send log to developers with..."));
 				finish();

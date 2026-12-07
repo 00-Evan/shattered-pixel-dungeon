@@ -23,6 +23,7 @@ tasks.register('debug', JavaExec) {
     systemProperty 'Implementation-Title', appPackageName
     systemProperty 'Specification-Version', appVersionName + "-INDEV"
     systemProperty 'Implementation-Version', appVersionCode
+    systemProperty 'Developer-Email', appDevEmail
 
     if (osName.contains('mac')) {
         jvmArgs '-XstartOnFirstThread'
@@ -42,6 +43,7 @@ tasks.register('release', Jar) {
         attributes 'Implementation-Title': appPackageName
         attributes 'Specification-Version': appVersionName
         attributes 'Implementation-Version': appVersionCode
+        attributes 'Developer-Email': appDevEmail
     }
 }
 installDist.dependsOn release
