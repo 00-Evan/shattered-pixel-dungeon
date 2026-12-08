@@ -223,7 +223,7 @@ public class VaultBossElemental extends Mob {
 				fieldOfView = new boolean[Dungeon.level.length()];
 				Dungeon.level.updateFieldOfView( this, fieldOfView );
 			}
-			chooseEnemy();
+			enemy = chooseEnemy();
 		}
 
 		if (spTargetCell != -1 && paralysed == 0 && enemy != null){
@@ -243,6 +243,7 @@ public class VaultBossElemental extends Mob {
 		if (state == HUNTING && paralysed == 0  && enemy != null){
 			if (spAttackCooldown <= 0){
 				spend(GameMath.gate(attackDelay(), (int)Math.ceil(Dungeon.hero.cooldown()), 3*attackDelay()));
+				enemy = chooseEnemy(); //update enemy in case current one is invalid (e.g. killed an ally last turn)
 				if (form == ElementalForm.FIRE){
 					setupFireBall(enemy);
 				} else if (form == ElementalForm.FROST){
