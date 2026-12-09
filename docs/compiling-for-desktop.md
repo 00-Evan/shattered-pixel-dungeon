@@ -1,16 +1,15 @@
-(Last Updated October 2026)
+(Last Updated December 2026)
 
 Follow the steps in [getting started](./getting-started.md) first if you haven't already.
 
 ## Running the Code
 
-Once the code is open in Intellij, you can run it by specifying the gradle commands from the quick guide as a [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html#launch-run-configuration):
-- Select the run configurations dropdown menu on the top right toolbar, and then 'Edit Configurations...'.
-- Click the + icon to add a new configuration, and select 'gradle'.
-- Set 'Gradle project' to 'shattered-pixel-dungeon:desktop', and 'Tasks and arguments' to 'debug'
-- Name the configuration whatever you like (e.g. 'desktop:debug'), and select 'Apply' and 'OK' on the bottom right.
+Once the code is open in Intellij, you can run it by specifying the gradle commands from the quick guide as a [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html#launch-run-configuration).
 
-That configuration is now saved and can be selected from the run configurations dropdown menu. It can be ran using the green arrow icon, and debugged with the green bug icon.
+Run configurations are included as part of the project files, and so should already be selectable from the run configurations dropdown menu on the top right toolbar:
+- `debug` is the run configuration for launching the game locally while working with the code. You can use the green arrow icon to run this normally, or the green icon to run with the debugger.
+- `release` creates a distributable JAR File, see the next section for information on that.
+- `jpackageImage` creates an OS-specific executable. See further down for that as well.
 
 ## Generating a Distributable JAR File
 

@@ -1,4 +1,4 @@
-(Last Updated November 2026)
+(Last Updated December 2026)
 
 Follow the steps in [getting started](./getting-started.md) first if you haven't already.
 
@@ -9,6 +9,8 @@ Note that this guide includes links to Google documentation that uses Android St
 Firstly, to compile for Android in Intellij you have to download the Android plugin. Go to 'File -> Plugins', select the 'Marketplace' tab and search for 'Android', download and install the Android plugin.
 
 Running the Android build will require either a physical android device or an android emulator. Using a physical device is recommended as the Android Emulator is less convenient to work with and has additional system requirements. Note that when you first build the code Intellij may take some time, as it needs to set up the project and download various android build tools. You may need to sync the project (Build -> Sync project with gradle files) before compiling.
+
+The project comes with an Android run configuration which you can select from the run configurations dropdown menu on the top right toolbar. You will need to then specify which device you want to run or debug the game on.
 
 The Google developer website has guides for:
 - Setting up a [physical android device](https://developer.android.com/studio/run/device).
