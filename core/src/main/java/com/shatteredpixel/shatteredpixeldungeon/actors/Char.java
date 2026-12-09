@@ -70,6 +70,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SnipersMark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Speed;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Stamina;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.TargetActTriggerBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
@@ -204,6 +205,10 @@ public abstract class Char extends Actor {
 		//throw any items that are on top of an immovable char
 		if (properties().contains(Property.IMMOVABLE)){
 			throwItems();
+		}
+
+		for (TargetActTriggerBuff b : buffs(TargetActTriggerBuff.class)){
+			b.onTargetAct();
 		}
 		return false;
 	}
@@ -472,7 +477,8 @@ public abstract class Char extends Actor {
 				dmg *= 0.9f - 0.1f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
 			}
 
-			if (enemy.buff(MonkEnergy.MonkAbility.Meditate.MeditateResistance.class) != null){
+			if (enemy.buff(MonkEnergy.MonkAbility.Meditate.MeditateTracker.class) != null
+				&& enemy.buff(MonkEnergy.MonkAbility.Meditate.MeditateTracker.class).resisting){
 				dmg *= 0.2f;
 			}
 

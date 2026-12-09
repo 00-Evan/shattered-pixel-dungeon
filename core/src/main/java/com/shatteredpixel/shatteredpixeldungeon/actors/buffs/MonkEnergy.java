@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Wraith;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogDzewa;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfForce;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -644,39 +645,51 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 				// effects like time freeze from eating the whole action duration
 				for (int i = 0; i < 5; i++) hero.spendConstant(Actor.TICK);
 
+				MeditateTracker meditate = Buff.affect(hero, MeditateTracker.class);
+
 				if (Buff.affect(hero, MonkEnergy.class).abilitiesEmpowered(hero)){
 					int toHeal = Math.round((hero.HT - hero.HP)/5f);
 					if (toHeal > 0) {
 						Buff.affect(hero, Healing.class).setHeal(toHeal, 0, 1);
 					}
-					Buff.affect(hero, MeditateResistance.class, hero.cooldown());
+					meditate.resisting = true;
 				}
-
-				Actor.addDelayed(new Actor() {
-
-					{
-						actPriority = VFX_PRIO;
-					}
-
-					@Override
-					protected boolean act() {
-						Buff.affect(hero, Recharging.class, 8f);
-						Buff.affect(hero, ArtifactRecharge.class).extend(8f).ignoreHornOfPlenty = false;
-						Actor.remove(this);
-						return true;
-					}
-				}, hero.cooldown()-1);
 
 				hero.next();
 				hero.busy();
 				Buff.affect(hero, MonkEnergy.class).abilityUsed(this);
 			}
 
-			public static class MeditateResistance extends FlavourBuff{
-				{
-					actPriority = HERO_PRIO+1; //ends just before the hero acts
+			public static class MeditateTracker extends TargetActTriggerBuff {
+
+				public boolean resisting;
+
+				@Override
+				public void onTargetAct() {
+					super.onTargetAct();
+					//This is a bit awkward, because this is being applied BEFORE the hero acts
+					// we need to only apply 7 turns, and process 1 turn right away.
+					if (target instanceof Hero) ((Hero)target).belongings.charge(Wand.Charger.CHARGE_BUFF_BONUS);
+					Buff.affect(target, Recharging.class, 7f);
+
+					if (target instanceof Hero) ArtifactRecharge.chargeArtifacts((Hero) target, 1);
+					Buff.affect(target, ArtifactRecharge.class).extend(7f).ignoreHornOfPlenty = false;
 				}
-			};
+
+				private static final String RESISTING = "resisting";
+
+				@Override
+				public void storeInBundle(Bundle bundle) {
+					super.storeInBundle(bundle);
+					bundle.put(RESISTING, resisting);
+				}
+
+				@Override
+				public void restoreFromBundle(Bundle bundle) {
+					super.restoreFromBundle(bundle);
+					resisting = bundle.getBoolean(RESISTING);
+				}
+			}
 		}
 
 	}
