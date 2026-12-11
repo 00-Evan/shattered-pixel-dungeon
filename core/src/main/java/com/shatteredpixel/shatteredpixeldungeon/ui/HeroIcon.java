@@ -37,6 +37,14 @@ public class HeroIcon extends Image {
 	//transparent icon
 	public static final int NONE    = 127;
 
+	public static final int CUSTOM_THRESHOLD = 10_000;
+	public static final int CUST = CUSTOM_THRESHOLD; //shorthand that's quicker to use
+	/***********************
+	 * Hero icons added with spritesheet IDs beyond CUSTOM_THRESHOLD use Assets.Custom.HERO_ICONS_CUSTOM,
+	 * instead of Assets.Interface.HERO_ICONS. This makes it easier for other devs to add new hero icons
+	 * to Shattered without having to mess with the base icons file, and manage upstream changes
+	 ***********************/
+
 	//subclasses
 	public static final int BERSERKER   = 0;
 	public static final int GLADIATOR   = 1;
@@ -113,36 +121,39 @@ public class HeroIcon extends Image {
 	public static final int WEAPON_SWAP     = 109;
 	public static final int MONK_ABILITIES  = 110;
 
+	private static TextureFilm custFilm;
+
 	public HeroIcon(HeroSubClass subCls){
-		super( Assets.Interfaces.HERO_ICONS );
-		if (film == null){
-			film = new TextureFilm(texture, SIZE, SIZE);
-		}
-		frame(film.get(subCls.icon()));
+		this(subCls.icon());
 	}
 
 	public HeroIcon(ArmorAbility abil){
-		super( Assets.Interfaces.HERO_ICONS );
-		if (film == null){
-			film = new TextureFilm(texture, SIZE, SIZE);
-		}
-		frame(film.get(abil.icon()));
+		this(abil.icon());
 	}
 
 	public HeroIcon(ActionIndicator.Action action){
-		super( Assets.Interfaces.HERO_ICONS );
-		if (film == null){
-			film = new TextureFilm(texture, SIZE, SIZE);
-		}
-		frame(film.get(action.actionIcon()));
+		this(action.actionIcon());
 	}
 
 	public HeroIcon(ClericSpell spell){
-		super( Assets.Interfaces.HERO_ICONS );
-		if (film == null){
-			film = new TextureFilm(texture, SIZE, SIZE);
+		this(spell.icon());
+	}
+
+	private HeroIcon(int icon){
+		super();
+		if (icon < CUSTOM_THRESHOLD){
+			texture( Assets.Interfaces.HERO_ICONS );
+			if (film == null){
+				film = new TextureFilm(texture, SIZE, SIZE);
+			}
+			frame(film.get(icon));
+		} else {
+			texture( Assets.Custom.HERO_ICONS_CUSTOM );
+			if (custFilm == null){
+				custFilm = new TextureFilm(texture, SIZE, SIZE);
+			}
+			frame(custFilm.get(icon-CUSTOM_THRESHOLD));
 		}
-		frame(film.get(spell.icon()));
 	}
 
 }

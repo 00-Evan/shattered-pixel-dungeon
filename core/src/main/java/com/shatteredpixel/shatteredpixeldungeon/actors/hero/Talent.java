@@ -96,6 +96,15 @@ import java.util.LinkedHashMap;
 
 public enum Talent {
 
+	/***********************
+	 * (we re-use the variable for this declared in Badges.java)
+	 * Talents added with icon IDs beyond CUSTOM_THRESHOLD use Assets.Custom.TALENT_ICONS_CUSTOM,
+	 * instead of Assets.Interface.TALENT_ICONS. This makes it easier for other devs to add new talents
+	 * to Shattered without having to mess with the base talent icons file, and manage upstream changes
+	 *
+	 * Note that the order of talents in the enum below doesn't need to relate to their sprite ID
+	 ***********************/
+
 	//Warrior T1
 	HEARTY_MEAL(0), VETERANS_INTUITION(1), PROVOKED_ANGER(2), IRON_WILL(3),
 	//Warrior T2

@@ -64,6 +64,23 @@ public class Badges {
 		JOURNAL //profile-based and also tied to the journal, which means they even unlock in seeded runs
 	}
 
+	public static final int CUSTOM_THRESHOLD = 10_000;
+	public static final int CUST = CUSTOM_THRESHOLD; //shorthand that's easier to use in the enum
+	/***********************
+	 * Badges added with spritesheet IDs beyond CUSTOM_THRESHOLD use Assets.Custom.BADGES_CUSTOM,
+	 * instead of Assets.Interface.BADGES. This makes it easier for other devs to add new badges
+	 * to Shattered without having to mess with the base badges file, and manage upstream changes
+	 *
+	 * Note that the order of badges in the enum below doesn't need to relate to their sprite ID
+	 * but does relate to how they are shown to the player. Feel free to mix new badges and
+	 * Shattered badges together in the list in an order that makes sense.
+	 *
+	 * e.g.:
+	 * UNLOCK_CLERIC               ( 5 ),
+	 * UNLOCK_NEW_HERO             ( CUST+0 ),
+	 * MONSTERS_SLAIN_1            ( 6 ),
+	 ***********************/
+
 	public enum Badge {
 		MASTERY_WARRIOR,
 		MASTERY_MAGE,
