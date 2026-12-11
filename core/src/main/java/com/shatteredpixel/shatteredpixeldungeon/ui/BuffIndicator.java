@@ -48,6 +48,14 @@ public class BuffIndicator extends Component {
 	//transparent icon
 	public static final int NONE    = 127;
 
+	public static final int CUSTOM_THRESHOLD = 10_000;
+	public static final int CUST = CUSTOM_THRESHOLD; //shorthand that's quicker to use
+	/***********************
+	 * Buff icons added with spritesheet IDs beyond CUSTOM_THRESHOLD use Assets.Custom values
+	 * instead of ones in Assets.Interface. This makes it easier for other devs to add new buff icons
+	 * to Shattered without having to mess with the base icons file, and manage upstream changes
+	 ***********************/
+
 	//FIXME this is becoming a mess, should do a big cleaning pass on all of these
 	//and think about tinting options
 	public static final int MIND_VISION = 0;
