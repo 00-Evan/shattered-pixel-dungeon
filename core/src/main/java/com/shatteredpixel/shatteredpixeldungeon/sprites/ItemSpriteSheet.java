@@ -858,13 +858,15 @@ public class ItemSpriteSheet {
 		assignItemRect(HALLS_PAGE,  10, 11);
 	}
 
-	//*** Developers can place new item sprites here, using CUSTOM_THRESHOLD as a new start value ***
-	/* for example:
-	public static final int NEW_ITEM = CUSTOM_THRESHOLD;
-	static{
-		assignItemRect(NEW_ITEM,  10, 10);
-	}
-	*/
+	/***********************
+	 * Developers can place new item sprites here, using CUSTOM_THRESHOLD as a new start value
+	 *
+	 * for example:
+	 * public static final int NEW_ITEM = CUSTOM_THRESHOLD;
+	 * static {
+	 *     assignItemRect(NEW_ITEM,  10, 10);
+	 * }
+	 ***********************/
 
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {

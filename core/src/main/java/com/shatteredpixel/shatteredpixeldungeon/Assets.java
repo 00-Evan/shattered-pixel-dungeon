@@ -350,5 +350,6 @@ public class Assets {
 
 	public static class Custom {
 		public static final String ITEMS_CUSTOM = "custom/items_custom.png";
+		public static final String ICONS_CUSTOM = "custom/icons_custom.png";
 	}
 }
