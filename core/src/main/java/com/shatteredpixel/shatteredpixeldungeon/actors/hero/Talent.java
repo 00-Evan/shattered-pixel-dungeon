@@ -601,9 +601,7 @@ public enum Talent {
 			}
 		}
 		if (hero.hasTalent(IRON_STOMACH)){
-			if (hero.cooldown() > 0) {
-				Buff.affect(hero, WarriorFoodImmunity.class).addExtraTime(1);
-			}
+			Buff.affect(hero, WarriorFoodImmunity.class);
 		}
 		if (hero.hasTalent(EMPOWERING_MEAL)){
 			//2/3 bonus wand damage for next 3 zaps

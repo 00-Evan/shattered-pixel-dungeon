@@ -39,8 +39,7 @@ public class PhantomMeat extends Food {
 	}
 
 	@Override
-	protected void satisfy(Hero hero) {
-		super.satisfy(hero);
+	protected void onEatFX(Hero hero) {
 		effect(hero);
 	}
 

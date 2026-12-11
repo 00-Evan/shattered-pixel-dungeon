@@ -108,7 +108,10 @@ public class Pasty extends Food {
 		}
 
 		super.satisfy(hero);
-		
+	}
+
+	@Override
+	protected void onEatFX(Hero hero) {
 		switch(Holiday.getCurrentHoliday()){
 			default:
 				break; //do nothing extra
