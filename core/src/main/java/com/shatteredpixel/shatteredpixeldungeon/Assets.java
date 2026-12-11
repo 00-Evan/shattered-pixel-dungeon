@@ -347,4 +347,8 @@ public class Assets {
 		public static final String VAULT_MIRROR     = "sprites/vault_mirror.png";
 		public static final String VAULT_BOSS_ELEMENTAL= "sprites/vault_boss_elemental.png";
 	}
+
+	public static class Custom {
+		public static final String ITEMS_CUSTOM = "custom/items_custom.png";
+	}
 }
