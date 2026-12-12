@@ -80,20 +80,58 @@ public class v4_X_Changes {
 		changes.hardlight(Window.TITLE_COLOR);
 		changeInfos.add(changes);
 
-		changes = new ChangeInfo("", false, null);
+		changes = new ChangeInfo("v4.0.4", false, null);
 		changes.hardlight(Window.TITLE_COLOR);
 		changeInfos.add(changes);
+
+		changes.addButton( new ChangeButton( ChangeIcons.V074_SHPX, "Dev Commentary",
+				"Hey Folks! With v4.0.4 I expect to finally be done patching v4.0 (unless some new major issue pops up, of course).\n" +
+				"\n" +
+				"These v4.0 patches ended up being much larger than expected. Similar to how v3.2 and v3.3 ended up both having lots of patches released over a longer period of time too.\n" +
+				"\n" +
+				"I intend for v4.1 to be a smaller update, so I hope you guys won't need to wait another 3 months for it. Expect some more info about that a bit after the new year at the latest."));
+
+		changes.addButton( new ChangeButton( ChangeIcons.V081_MISC, Messages.get(ChangesScene.class, "misc"),
+				"**-** Substantially improved Shattered's crash handling functionality on Desktop and OSS Android\n" +
+				"**-** Removed the warning for Arabic being experimental. Fixes in this patch plus the time its had in public have made my confident the warning is no longer needed.\n" +
+				"**-** Updated translations and translator credits\n" +
+				"**-** The camera now pans to offscreen allies (and back to the hero) when giving them commands\n" +
+				"**-** Rogue's shadow clone can now benefit from the projecting enchantment\n" +
+				"**-** Added custom note button when examining potions/scrolls/rings on the floor\n" +
+				"**-** Improved the opacity/contrast of target indicators, should be better for colorblind players\n" +
+				"**-** Divination scrolls are no longer lost if there is nothing to ID\n" +
+				"**-** Various internal code improvements"));
+
+		changes.addButton( new ChangeButton( ChangeIcons.V061_BUGFIX, Messages.get(ChangesScene.class, "bugfixes"),
+				"Fixed the following bugs:\n" +
+				"**Caused by v4.0.3:**\n" +
+				"**-** Specific cases where Arabic ligatures wouldn't render correctly\n" +
+				"**-** Various cases where symbols (like ?, +, \", or ;) wouldn't render in Arabic \n" +
+				"**-** Errors in Ring of Sharpshooting's description\n" +
+				"**-** Various minor visual errors\n" +
+				"\n" +
+				"**Caused by v4.0.0:**\n" +
+				"**-** Vault boss sometimes spending 1 attack on defeated targets\n" +
+				"**-** Rare cases where enemies could be constantly re-corrupted\n" +
+				"**-** Errors with quickslots in rankings from runs that died in the vault\n" +
+				"\n" +
+				"**Existed Prior to v4.0:**\n" +
+				"**-** Monk's flurry of blows hitting multiple times on downed ghouls\n" +
+				"**-** Cases where force cubes wouldn't trigger lethal momentum when they should\n" +
+				"**-** Crystal guardians sometimes having very large amounts of haste\n" +
+				"**-** Various rare crash bugs\n" +
+				"**-** Various minor visual errors"));
 
 		changes = new ChangeInfo("v4.0.3", false, null);
 		changes.hardlight(Window.TITLE_COLOR);
 		changeInfos.add(changes);
 
 		changes.addButton( new ChangeButton( ChangeIcons.V081_DISPLAY_VERT, "New Features",
-				"Shattered now supports a new language: **Arabic!** Because of the complexities of support inga RTL language, Arabic is currently not fully translated and is not yet usable for playing the game normally. I expect to fix issues with it as they get identified, let me know if you see any!\n" +
+				"Shattered now supports a new language: **Arabic!** Because of the complexities of supporting a RTL language, Arabic is currently not fully translated and is not yet usable for playing the game normally. I expect to fix issues with it as they get identified, let me know if you see any!\n" +
 				"\n" +
 				"Shattered's **brightness slider** has been overhauled, and now increases (or decreases) brightness/contrast for the entire game in addition to lightening the fog of war. Previously it only lightening the fog of war.\n" +
 				"\n" +
-				"The OSS Android version of shattered now has a **local backup & restore system**! It was previously impossible for de-googled Android users to back up or migrate save data, as all Android OS backup/restore features are proprietary these days. Other versions of the game already have accessible save data (e.g. desktop) or existing backup solutions (e.g. Google Play, AppStore, Steam)."));
+				"The OSS Android version of shattered now has a **local backup & restore system!** It was previously impossible for de-googled Android users to back up or migrate save data, as all Android OS backup/restore features are proprietary these days. Other versions of the game already have accessible save data (e.g. desktop) or existing backup solutions (e.g. Google Play, AppStore, Steam)."));
 
 		changes.addButton( new ChangeButton( ChangeIcons.V23_ARROWS, "Many Balance Changes",
 				"I was planning to make many of these balance changes in v4.1, but I've been patching v4.0 for long enough that there's plenty of gameplay data to make a bunch of changes now. Many of these changes are aimed as improving underperforming items or adjusting other mechanics.\n" +
@@ -114,12 +152,12 @@ public class v4_X_Changes {
 				"**Rings:**\n" +
 				"**- Force** soft STR scaling cap up to 20 from 18, weapon bonus dmg now applies to thrown weapons, and dmg bonus to weapons can now scale from 1-1 to 1-3 based on weapon tier. Bonus dmg to weapons now also respects weapon augment.\n" +
 				"**- Sharpshooting** durability boost per level up to 25% from 20%\n" +
-				"**- Might** max HP boost level level up to 5% from 3.5%\n" +
+				"**- Might** max HP boost per level up to 5% from 3.5%\n" +
 				"\n" +
 				"**Artifacts:**\n" +
-				"**- Sandals of nature** now require 3/5/7 seeds to level up, down from 3/6/9\n" +
+				"**- Sandals of Nature** now require 3/5/7 seeds to level up, down from 3/6/9\n" +
 				"**- Master Thieve's Armband** now also weakens an enemy if they are surprised\n" +
-				"**- Talisman of foresight** now more responsively warns you about traps, scrying now charges faster and occurs in a larger area. levelling up is slightly faster but less exp is gained from scanning empty spaces & traps.",
+				"**- Talisman of Foresight** now more responsively warns you about traps, scrying now charges faster and occurs in a larger area. Levelling up is slightly faster but less exp is gained from scanning empty spaces & traps.",
 
 				"**Champion Enemies:**\n" +
 				"**- Giant** champion % dmg reduced down to 75% from 80%\n" +
