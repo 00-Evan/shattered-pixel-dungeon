@@ -152,7 +152,12 @@ public class VaultBossElemental extends Mob {
 	public void changeForm(){
 		ElementalForm newForm;
 		do {
-			newForm = ElementalForm.values()[Random.chances(formChances)];
+			int formIdx = Random.chances(formChances);
+			if (formIdx == -1){
+				formChances = new float[]{1, 1, 1};
+				formIdx = Random.chances(formChances);
+			}
+			newForm = ElementalForm.values()[formIdx];
 		} while (newForm == form);
 		formChances[newForm.ordinal()]--;
 		setElementalForm(newForm);
@@ -456,7 +461,11 @@ public class VaultBossElemental extends Mob {
 
 		//damaged by these, but much less so than regular elementals
 		if (harmful){
-			damage( Random.NormalIntRange( 5, 10 ), buff );
+			//sprite being null should only happen when we are loading and have this buff for some reason
+			// So just skip the damage in these cases
+			if (sprite != null) {
+				damage(Random.NormalIntRange(5, 10), buff);
+			}
 			return false;
 		}
 

@@ -126,6 +126,8 @@ public class Golem extends Mob {
 		selfTeleCooldown--;
 		enemyTeleCooldown--;
 		if (teleporting){
+			//always pick a fresh target each time, in case of level changes (e.g. via ally stasis)
+			target = Dungeon.level.randomDestination(this);
 			((GolemSprite)sprite).teleParticles(false);
 			if (!selfTeleport(target)){
 				//try one more time

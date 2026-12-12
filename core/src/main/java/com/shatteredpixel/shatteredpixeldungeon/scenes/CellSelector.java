@@ -140,9 +140,11 @@ public class CellSelector extends ScrollArea {
 				c.sprite.point(c.sprite.worldToCamera(c.pos));
 			}
 		}
-		for (Heap heap : Dungeon.level.heaps.valueList()){
-			if (heap.sprite != null){
-				heap.sprite.point(heap.sprite.worldToCamera(heap.pos));
+		if (Dungeon.level != null) {
+			for (Heap heap : Dungeon.level.heaps.valueList()) {
+				if (heap.sprite != null) {
+					heap.sprite.point(heap.sprite.worldToCamera(heap.pos));
+				}
 			}
 		}
 
