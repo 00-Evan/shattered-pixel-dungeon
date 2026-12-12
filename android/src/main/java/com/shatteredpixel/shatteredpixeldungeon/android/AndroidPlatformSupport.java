@@ -455,15 +455,10 @@ public class AndroidPlatformSupport extends PlatformSupport {
 			
 		}
 
-		//Arabic font generators
-		//TODO arabic font might need its own splitting rules here, NotoNaskhArabic doesn't seem to include common english symbols like ( or )
-		if (Gdx.files.absolute("/system/fonts/NotoNaskhArabic-Regular.ttf").exists()){
-			ARFontGenerator = new FreeTypeFontGenerator(Gdx.files.absolute("/system/fonts/NotoNaskhArabic-Regular.ttf"));
-		} else if (Gdx.files.absolute("/system/fonts/NotoNaskh-Regular.ttf").exists()){
-			ARFontGenerator = new FreeTypeFontGenerator(Gdx.files.absolute("/system/fonts/NotoNaskh-Regular.ttf"));
-		} else {
-			ARFontGenerator = null;
-		}
+		//Arabic font generator
+		//The built-in Arabic font files don't include a bunch of English punctuation that we need.
+		//This only ends up being about 100kb, so we just bundle a custom mix here of NotoNaskhArabic and DroidSans
+		ARFontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/arabic_plus_english.ttf"));
 
 		if (basicFontGenerator != null) fonts.put(basicFontGenerator, new HashMap<>());
 		if (KRFontGenerator != null) fonts.put(KRFontGenerator, new HashMap<>());
