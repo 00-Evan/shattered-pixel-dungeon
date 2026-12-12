@@ -191,15 +191,8 @@ public enum Rankings {
 			Statistics.progressScore = Math.min(Statistics.progressScore, 50_000);
 
 			if (Statistics.heldItemValue == 0) {
-				EscapeCrystal crystal = Dungeon.hero.belongings.getItem(EscapeCrystal.class);
-				if (crystal != null && crystal.storedItems != null){
-					Belongings stored = new Belongings(Dungeon.hero);
-					stored.restoreFromBundle(crystal.storedItems.getBundle(EscapeCrystal.BELONGINGS));
-
-					for (Item i : stored) {
-
-					}
-				}
+				//note that if we died in the vault, we expect that pre-vault invent has been
+				// temporarily restored, vault invent. does not count for score.
 				for (Item i : Dungeon.hero.belongings) {
 					Statistics.heldItemValue += i.value();
 					if (i instanceof CorpseDust && Statistics.deepestFloor >= 10){
