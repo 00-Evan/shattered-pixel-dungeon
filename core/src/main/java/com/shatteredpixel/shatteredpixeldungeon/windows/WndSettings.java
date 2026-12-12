@@ -1186,7 +1186,13 @@ public class WndSettings extends WndTabbed {
 							index = 4;
 							for (int i = 0; i < reviewers.length; i++){
 								entries[index] = reviewers[i];
-								if (i < reviewers.length-1) entries[index] += ", ";
+								if (i < reviewers.length-1) {
+									if (currLang != Languages.ARABIC){
+										entries[index] += ", ";
+									} else {
+										entries[index] = " ," + entries[index];
+									}
+								}
 								entries[index+1] = " ";
 								index += 2;
 							}
@@ -1204,14 +1210,26 @@ public class WndSettings extends WndTabbed {
 						//reviewers are also shown as translators
 						for (int i = 0; i < reviewers.length; i++){
 							entries[index] = reviewers[i];
-							if (i < reviewers.length-1 || translators.length > 0) entries[index] += ", ";
+							if (i < reviewers.length-1 || translators.length > 0) {
+								if (currLang != Languages.ARABIC){
+									entries[index] += ", ";
+								} else {
+									entries[index] = " ،" + entries[index];
+								}
+							}
 							entries[index+1] = " ";
 							index += 2;
 						}
 
 						for (int i = 0; i < translators.length; i++){
 							entries[index] = translators[i];
-							if (i < translators.length-1) entries[index] += ", ";
+							if (i < translators.length-1) {
+								if (currLang != Languages.ARABIC){
+									entries[index] += ", ";
+								} else {
+									entries[index] = " ," + entries[index];
+								}
+							}
 							entries[index+1] = " ";
 							index += 2;
 						}
