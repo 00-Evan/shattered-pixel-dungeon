@@ -22,11 +22,13 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemSlot;
@@ -124,8 +126,11 @@ public class WndInfoItem extends Window {
 			info.maxWidth(width);
 		}
 
-		if (Dungeon.hero.belongings.contains(item)
-				|| item instanceof Potion || item instanceof Scroll || item instanceof Ring){
+		if (ShatteredPixelDungeon.scene() instanceof GameScene &&
+				(Dungeon.hero.belongings.contains(item)
+						|| (item instanceof Potion && !((Potion) item).isAnonymouse())
+						|| (item instanceof Scroll && !((Scroll) item).isAnonymouse())
+						|| (item instanceof Ring && !((Ring) item).isAnonymouse()))){
 			ItemJournalButton journalBtn = new ItemJournalButton(item, this);
 			journalBtn.setPos(width-journalBtn.width(), 0);
 			add(journalBtn);

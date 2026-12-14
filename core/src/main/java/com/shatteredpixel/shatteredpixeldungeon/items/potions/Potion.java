@@ -194,6 +194,9 @@ public class Potion extends Item {
 		if (!isKnown()) image = ItemSpriteSheet.POTION_HOLDER;
 		anonymous = true;
 	}
+	public boolean isAnonymouse(){
+		return anonymous;
+	}
 
 	@Override
 	public void reset(){
