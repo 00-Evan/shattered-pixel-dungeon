@@ -86,7 +86,7 @@ public class AndroidCrashHandler extends Activity {
 		}
 
 		String appName = this.getApplicationInfo().nonLocalizedLabel.toString();
-		String devMailAddress = BuildConfig.EMAIL;
+		String devMailAddress = com.shatteredpixel.shatteredpixeldungeon.android.BuildConfig.EMAIL;
 
 		Throwable error = (Throwable) getIntent().getSerializableExtra(EXCEPTION);
 
@@ -115,7 +115,9 @@ public class AndroidCrashHandler extends Activity {
 		fullMessage += "\n" + "---------------------";
 
 		String exceptionMsg;
-		if (type == TYPE_CRASH) {
+		if (error == null){
+			exceptionMsg = "Null Exception, no stack trace available.";
+		} else if (type == TYPE_CRASH) {
 			StringWriter sw = new StringWriter();
 			PrintWriter pw = new PrintWriter(sw);
 			error.printStackTrace(pw);
@@ -130,7 +132,7 @@ public class AndroidCrashHandler extends Activity {
 			exceptionMsg = error.getMessage();
 		}
 
-		//Note that Android R8 optimized will mess with line numbers here
+		//Note that Android R8 optimizations will mess with line numbers here
 		// consider disabling R8 if you depend on line numbers here
 
 		//shorten/simplify exception message to make it easier to fit
