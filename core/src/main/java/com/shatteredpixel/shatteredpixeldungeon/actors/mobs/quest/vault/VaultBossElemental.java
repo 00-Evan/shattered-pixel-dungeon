@@ -247,19 +247,21 @@ public class VaultBossElemental extends Mob {
 		envAttackCooldown--;
 		if (state == HUNTING && paralysed == 0  && enemy != null){
 			if (spAttackCooldown <= 0){
-				spend(GameMath.gate(attackDelay(), (int)Math.ceil(Dungeon.hero.cooldown()), 3*attackDelay()));
 				enemy = chooseEnemy(); //update enemy in case current one is invalid (e.g. killed an ally last turn)
-				if (form == ElementalForm.FIRE){
-					setupFireBall(enemy);
-				} else if (form == ElementalForm.FROST){
-					setupFrostCone(enemy);
-				} else if (form == ElementalForm.SHOCK){
-					setupLightningBolt(enemy);
-				}
+				if (enemy != null) {
+					spend(GameMath.gate(attackDelay(), (int)Math.ceil(Dungeon.hero.cooldown()), 3*attackDelay()));
+					if (form == ElementalForm.FIRE) {
+						setupFireBall(enemy);
+					} else if (form == ElementalForm.FROST) {
+						setupFrostCone(enemy);
+					} else if (form == ElementalForm.SHOCK) {
+						setupLightningBolt(enemy);
+					}
 
-				Dungeon.hero.interrupt();
-				lastEnemyPos = enemy.pos;
-				return true;
+					Dungeon.hero.interrupt();
+					lastEnemyPos = enemy.pos;
+					return true;
+				}
 			} else if (envAttackCooldown <= 0){
 				spend(TICK);
 				if (form == ElementalForm.FIRE){
