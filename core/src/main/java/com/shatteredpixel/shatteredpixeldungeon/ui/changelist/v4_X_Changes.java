@@ -93,7 +93,7 @@ public class v4_X_Changes {
 
 		changes.addButton( new ChangeButton( ChangeIcons.V081_MISC, Messages.get(ChangesScene.class, "misc"),
 				"**-** Substantially improved Shattered's crash handling functionality on Desktop and OSS Android\n" +
-				"**-** Removed the warning for Arabic being experimental. Fixes in this patch plus the time its had in public have made my confident the warning is no longer needed.\n" +
+				"**-** Removed the warning for Arabic being experimental. Please do let me know if you still encounter issues though!\n" +
 				"**-** Updated translations and translator credits\n" +
 				"**-** The camera now pans to offscreen allies (and back to the hero) when giving them commands\n" +
 				"**-** Rogue's shadow clone can now benefit from the projecting enchantment\n" +
@@ -105,8 +105,7 @@ public class v4_X_Changes {
 		changes.addButton( new ChangeButton( ChangeIcons.V061_BUGFIX, Messages.get(ChangesScene.class, "bugfixes"),
 				"Fixed the following bugs:\n" +
 				"**Caused by v4.0.3:**\n" +
-				"**-** Specific cases where Arabic ligatures wouldn't render correctly\n" +
-				"**-** Various cases where symbols (like ?, +, \", or ;) wouldn't render in Arabic \n" +
+				"**-** Various cases where Arabic letters or symbols weren't rendering correctly\n" +
 				"**-** Errors in Ring of Sharpshooting's description\n" +
 				"**-** Various minor visual errors\n" +
 				"\n" +
@@ -116,6 +115,7 @@ public class v4_X_Changes {
 				"**-** Errors with quickslots in rankings from runs that died in the vault\n" +
 				"\n" +
 				"**Existed Prior to v4.0:**\n" +
+				"**-** Cases where sacrificial fire wouldn't always apply when it should\n" +
 				"**-** Monk's flurry of blows hitting multiple times on downed ghouls\n" +
 				"**-** Cases where force cubes wouldn't trigger lethal momentum when they should\n" +
 				"**-** Crystal guardians sometimes having very large amounts of haste\n" +

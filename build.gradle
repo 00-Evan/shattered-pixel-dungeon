@@ -16,7 +16,7 @@ allprojects {
         appDevEmail = 'Evan@ShatteredPixel.com'
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk
-        appVersionCode = 933
+        appVersionCode = 935
         appVersionName = '4.0.4'
 
         appJavaCompatibility = JavaVersion.VERSION_11
