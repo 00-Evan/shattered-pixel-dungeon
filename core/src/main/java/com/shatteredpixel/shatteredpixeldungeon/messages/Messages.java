@@ -64,6 +64,9 @@ public class Messages {
 	 */
 
 	private static String[] prop_files = new String[]{
+			//The custom message file will never be modified by upstream, and is ideal for developers
+			//to add their own text or message overrides without having to worry about merging
+			Assets.Custom.CUSTOM_MESSAGES,
 			Assets.Messages.ACTORS,
 			Assets.Messages.ITEMS,
 			Assets.Messages.JOURNAL,

@@ -358,5 +358,7 @@ public class Assets {
 		public static final String HERO_ICONS_CUSTOM = "custom/hero_icons_custom.png";
 		public static final String BUFFS_SMALL_CUSTOM  = "custom/buffs_custom.png";
 		public static final String BUFFS_LARGE_CUSTOM = "custom/large_buffs_custom.png";
+
+		public static final String CUSTOM_MESSAGES   = "messages/custom/custom";
 	}
 }

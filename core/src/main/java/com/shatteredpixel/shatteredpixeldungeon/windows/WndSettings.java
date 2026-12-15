@@ -1098,6 +1098,12 @@ public class WndSettings extends WndTabbed {
 			//move the native language to the top.
 			langs.add(0, nativeLang);
 
+			for (Languages lang : Languages.values()){
+				if (!Languages.isLangSupported(lang)){
+					langs.remove(lang);
+				}
+			}
+
 			final Languages currLang = Messages.lang();
 
 			txtLangInfo = PixelScene.renderTextBlock(6);

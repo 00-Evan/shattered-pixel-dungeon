@@ -1,10 +1,10 @@
-(Last Updated November 2026)
+(Last Updated December 2026)
 
 This guide covers a few changes developers will likely want to make when creating their own Pixel Dungeon version based on Shattered's source code.
 
 ## Root build.gradle Variables
 
-There are a number of variables defined in the root [build.gradle](../build.gradle) file that you may want to change:
+There are a number of variables defined in the root [build.gradle](../build.gradle) file that you should change:
 - `appName` defines the user-visible name of your app. You must change this to whatever you wish to call your game.
 - `appPackageName` defines the internal name of your app. Android and iOS use this name to distinguish your app from others and Desktop uses it and appName to determine the game's save directory. You must change this from its initial value. You should use the format `com.<dev name>.<game name>`
 - `appDevEmail` defines the email the game will use when asking users to report crashes to the developer. This should be changed to whatever email address you use.
@@ -25,7 +25,7 @@ For the title screen, you can find the game's title graphic and separate glow la
 
 For icons, you can find the icons for each platform here: [Android(debug)](../android/src/debug/res), [Android(release)](../android/src/main/res), [Desktop](../desktop/src/main/assets/icons), [iOS](../ios/assets/Assets.xcassets). These should also be modified, ideally more than a recolor.
 
-If you just want to make a version to share on PD communities then changes here can be minimal, but **if you plan to release your version on storefronts such as Google Play, then larger changes here are NECESSARY!** Google Play in particular has a history of taking down PD versions for 'impersonating' Shattered, and so making changes to the name and core visuals to sufficiently differentiate your version is important. Google also has a mechanism to give them [advanced notice](https://support.google.com/googleplay/android-developer/answer/6320428) that you have permission to use Shattered's code/assets under the GPLv3 license. Sadly, currently it seems that removing "Pixel Dungeon" from your app name is the most consistent way to avoid trouble here.
+If you just want to make a version to share on PD communities then changes here can be minimal, but <ins>**if you plan to release your version on storefronts such as Google Play, then larger changes here are NECESSARY!**</ins> Google Play in particular has a history of taking down PD versions for 'impersonating' Shattered, and so making changes to the name and core visuals to sufficiently differentiate your version is important. Google also has a mechanism to give them [advanced notice](https://support.google.com/googleplay/android-developer/answer/6320428) that you have permission to use Shattered's code/assets under the GPLv3 license. Sadly, currently it seems that removing "Pixel Dungeon" from your app name is the most consistent way to avoid trouble here.
 
 ## Application Version Code
 
@@ -65,14 +65,12 @@ You can also point the news checker to a different feed by modifying the URLs in
 
 More advanced developers can also write their own news checker services and use those.
 
-## Translations
+## Messages & Translations
 
 Shattered Pixel Dungeon supporters a number of languages which are translated via a [community translation project](https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/).
 
-If you plan to add new text to the game, maintaining these translations may be difficult or impossible, and so you may wish to remove them:
-- In [Languages.java](../core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/messages/Languages.java) remove all of the enum constants except for ENGLISH.
-- In the [messages resource folders](../core/src/main/assets/messages) remove all of the .properties files which include an underscore followed by a language code (e.g. remove actors_ru.properties, but not actors.properties)
-- Finally remove the language picker by commenting out the lines `add( langs );` and `add( langsTab );` in [WndSettings.java](../core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/windows/WndSettings.java)
-- Optionally, if you are multilingual or have translators and wish to retain some languages, do not comment out the language picker and only remove the enums/resources for the languages you won't be using.
+You will likely want to make changes here to add your own text, or remove support for languages you can't maintain. Check out the [Working with Messages](working-with-messages.md) section for more details.
 
-If you want to have a language other than English as the base language, you can simply remove the .properties files that do not have a language code, and remove the underscore+language code from the language you want to use. The game will consider this language to be English internally however, so you may want to look into where the ENGLISH variable is used and make adjustments accordingly, and possibly rename it.
+## Image Changes
+
+Shattered includes a variety of image files you may want to work with. Some advice for that is included in the [Working with Sprites](working-with-messages.md) sections.

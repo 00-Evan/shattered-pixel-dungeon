@@ -23,7 +23,9 @@ If you frequently wish to run your code for debugging purposes, and the changes 
 
 APK (Android PacKage) and AAB (Android App Bundle) files are used to distribute Android applications. You can build these from 'Build' ->  'Generate Signed App Bundle or APK'. APK files are best used when you are not trying to upload your app to Google Play, otherwise you must provide Google with an AAB file and they will used that to generate APK files for you.
 
-Note that APK and AAB files must be signed with a signing key. If you are making a small personal modification to Shattered Pixel Dungeon then your signing key is not important, but **if you intend to distribute your modification to other people and want them to be able to receive updates, then your signing key is critical.** Google will also sign your app for you on Google Play, but you can provide them with the same key that you use to sign your own APKs. The Google developer website has [a guide on signing keys](https://developer.android.com/studio/publish/app-signing#sign_release) that covers both personal and Google Play distribution. **I strongly advise that you generate your own signing key, and do not have Google generate one for you.**
+Note that APK and AAB files must be signed with a signing key. If you are making a small personal modification to Shattered Pixel Dungeon then your signing key is not important, but <ins>**if you intend to distribute your modification to other people and want them to be able to receive updates, then your signing key is critical.**</ins> The Google developer website has [a guide on signing keys](https://developer.android.com/studio/publish/app-signing#generate-key) that covers both personal and Google Play distribution
+
+Google will also sign your app for you on Google Play, but you can provide them with the same key that you use to sign your own APKs. <ins>**I strongly advise that you generate your own signing key, and tell Google to use that one.**</ins> See the last bullet point [Here.](https://developer.android.com/studio/publish/app-signing#enroll_new)
 
 Additionally, note that by default Shattered Pixel Dungeon uses R8 on release builds. R8 is a code optimizer which decreases the size of the APK and improves performance, but also makes error reports more difficult to read. You can disable R8 by setting minifyEnabled to false in [android/build.grade](../android/build.gradle). If you wish to keep R8 enabled, you can learn more about it [here](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization).
 
@@ -37,4 +39,4 @@ Note that by distributing your modification of Shattered Pixel Dungeon, you are 
 
 Now that the project is set up, consider looking at the [recommended code changes section](recommended-changes.md).
 
-**If you intend to make your version of the game available on Google Play, there are sections of the recommended changes guide that are VERY IMPORTANT!**
+<ins>**If you intend to make your version of the game available on Google Play, there are sections of the recommended changes guide that are VERY IMPORTANT!**</ins>

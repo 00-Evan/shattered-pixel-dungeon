@@ -98,7 +98,7 @@ public enum Languages {
 
 	public static Languages matchLocale(Locale locale){
 		//special case for chinese traditional, which matches more specifically than other languages
-		if (locale.getLanguage().equals("zh") && locale.toString().contains("Hant")){
+		if (isLangSupported(CHI_TRAD) && locale.getLanguage().equals("zh") && locale.toString().contains("Hant")){
 			return Languages.CHI_TRAD;
 		}
 		return matchCode(locale.getLanguage());
@@ -106,8 +106,9 @@ public enum Languages {
 
 	public static Languages matchCode(String code){
 		for (Languages lang : Languages.values()){
-			if (lang.code().equals(code))
+			if (isLangSupported(lang) && lang.code().equals(code)) {
 				return lang;
+			}
 		}
 		return ENGLISH;
 	}
@@ -115,6 +116,10 @@ public enum Languages {
 	public static boolean requiresSmoothFont(Languages lang){
 		return lang == Languages.CHI_SMPL || lang == Languages.CHI_TRAD
 				|| lang == Languages.KOREAN || lang == Languages.JAPANESE || lang == ARABIC;
+	}
+
+	public static boolean isLangSupported(Languages lang){
+		return true; //always true by default, can be modified
 	}
 
 }
