@@ -223,7 +223,7 @@ public class VaultBossElemental extends Mob {
 	@Override
 	protected boolean act() {
 		//i.e. right after loading a save
-		if (enemy == null){
+		if (enemy == null || fieldOfView == null){
 			if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){
 				fieldOfView = new boolean[Dungeon.level.length()];
 				Dungeon.level.updateFieldOfView( this, fieldOfView );
