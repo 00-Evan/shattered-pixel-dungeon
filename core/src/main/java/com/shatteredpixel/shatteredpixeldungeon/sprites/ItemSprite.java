@@ -239,11 +239,12 @@ public class ItemSprite extends MovieClip {
 	}
 	
 	public ItemSprite view( int image, Glowing glowing ) {
-		texture( ItemSpriteSheet.getTex(image));
-		if (this.emitter != null) this.emitter.killAndErase();
-		emitter = null;
+		//no need to call the texture method, we set the frame right after
+		texture = TextureCache.get( ItemSpriteSheet.getTex(image) );
 		frame( image );
 		glow( glowing );
+		if (this.emitter != null) this.emitter.killAndErase();
+		emitter = null;
 		return this;
 	}
 
