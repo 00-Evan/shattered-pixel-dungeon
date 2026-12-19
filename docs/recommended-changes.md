@@ -67,10 +67,10 @@ More advanced developers can also write their own news checker services and use 
 
 ## Messages & Translations
 
-Shattered Pixel Dungeon supporters a number of languages which are translated via a [community translation project](https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/).
+Shattered Pixel Dungeon supports a number of languages which are translated via a [community translation project](https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/).
 
 You will likely want to make changes here to add your own text, or remove support for languages you can't maintain. Check out the [Working with Messages](working-with-messages.md) section for more details.
 
 ## Image Changes
 
-Shattered includes a variety of image files you may want to work with. Some advice for that is included in the [Working with Sprites](working-with-messages.md) sections.
+Shattered includes a variety of image files you may want to work with. Some advice for that is included in the [Working with Sprites](working-with-sprites.md) sections.

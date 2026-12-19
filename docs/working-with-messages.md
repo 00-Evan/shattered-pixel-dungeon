@@ -1,6 +1,6 @@
 (Last Updated December 2026)
 
-Shattered Pixel Dungeon supporters a number of languages which are translated via a [community translation project](https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/).
+Shattered Pixel Dungeon supports a number of languages which are translated via a [community translation project](https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/).
 
 These languages are supported in the code though a system that reads in text from the various .properties files in the `core/src/main/assets/messages` folders, and picks which file to read in based on the selected language. Little to no user-facing text is in the code itself.
 
@@ -21,4 +21,4 @@ There are methods in [Languages.java](../core/src/main/java/com/shatteredpixel/s
   - For example, to support English only, change the method's body to: `return lang == ENGLISH;`
   - To support two languages (e.g. English and French) change the method's body to: `return lang == ENGLISH || lang == FRENCH;`
 - To change the default language, adjust the value returned at the end of `matchCode(String code)`.
-- If you are removing all except one language, consider also commenting out the line `add(langsTab);` in [WndSettings.java](), which will remove the language selection menu.
+- If you are removing all except one language, consider also commenting out the line `add(langsTab);` in [WndSettings.java](../core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/windows/WndSettings.java), which will remove the language selection menu.
